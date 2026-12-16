@@ -2,7 +2,7 @@
 
 ## 1. Công nghệ
 
-Nhóm thống nhất sử dụng Python 3.12, pytest, pytest-cov, pytest-playwright, Playwright và GitHub Actions.
+Nhóm thống nhất sử dụng Python 3.11, pytest, pytest-cov, pytest-playwright, Playwright và GitHub Actions.
 
 Không tự ý thay đổi ngôn ngữ hoặc công cụ kiểm thử mà chưa thống nhất với nhóm trưởng.
 
