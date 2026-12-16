@@ -21,7 +21,7 @@ def test_login_valid_credentials(page: Page):
 
 @pytest.mark.ui
 def test_login_invalid_password(page: Page):
-    """TC-LOGIN-002: Tu choi mat khau khong hop le."""
+    """TC-LOGIN-008: Tu choi mat khau khong hop le."""
     page.goto(BASE_URL)
 
     page.locator('[data-test="username"]').fill("standard_user")
