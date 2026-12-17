@@ -1,78 +1,185 @@
-KẾ HOẠCH KIỂM THỬ NHÁP – SWAG LABS (SAUCEDEMO)
-COMP1307 – Kiểm thử phần mềm cơ bản | Hướng A | Nhóm 9 | 4 thành viên
-Trạng thái: bản nháp trước Buổi 4; chưa xác nhận các lỗi/rủi ro.
-Ứng dụng luyện tập: https://www.saucedemo.com/
+# KẾ HOẠCH KIỂM THỬ – SWAG LABS (SAUCEDEMO)
 
-1. Mục tiêu
-- Kiểm thử chức năng ứng dụng thương mại điện tử mẫu; xác minh yêu cầu với các dữ liệu hợp lệ/không hợp lệ, trạng thái và quy tắc nghiệp vụ.
-- Mục tiêu toàn kỳ dành cho nhóm 4 người: 5 chức năng, tối thiểu 80 test case thủ công, 3 trường áp dụng EP/BVA, 2 kỹ thuật hộp đen khác, 2 hàm hộp trắng, 20 unit test, 10 kịch bản UI tự động. Mốc Buổi 7: ≥ 40 test case.
-- Ghi nhận trung thực kết quả/bug có minh chứng; không tạo lỗi giả để đủ số lượng.
-2. Phạm vi
-Mã	Trong phạm vi	Ngoài phạm vi
-F01	Đăng nhập và trạng thái tài khoản luyện tập	Dò mật khẩu/quét bảo mật
-F02	Sắp xếp sản phẩm theo tên/giá	Quản trị dữ liệu hàng hóa
-F03	Thêm sản phẩm, số đếm giỏ	Quản trị kho thật
-F04	Xóa sản phẩm, giỏ rỗng/có hàng	Hệ thống giao nhận
-F05	Checkout mô phỏng, dữ liệu bắt buộc, tổng tiền, xác nhận	Thanh toán ngân hàng thực
+**Học phần:** COMP1307 – Kiểm thử phần mềm cơ bản  
+**Nhóm:** 09 – 4 thành viên  
+**Hướng đề tài:** A – Kiểm thử ứng dụng thương mại điện tử mẫu  
+**Website:** https://www.saucedemo.com/  
+**Hạn nộp:** 23/12/2026 – 23:59  
+**Trạng thái:** Kế hoạch triển khai, cập nhật ngày 17/12/2026.
 
+## 1. Mục tiêu kiểm thử
 
-Cần giảng viên xác nhận việc tách F03 và F04 thành hai chức năng độc lập.
-3. Cách tiếp cận
-- Khảo sát ứng dụng rồi viết đặc tả/giả định có thể kiểm chứng. Không tự tạo yêu cầu tối đa về độ dài khi chưa xác minh.
-- EP/BVA: First Name, Last Name, Postal Code: dữ liệu rỗng/không rỗng và độ dài 0/1; thêm dữ liệu giỏ hàng 0/1/2 để xét biên trạng thái.
-- Bảng quyết định: các tổ hợp trường bắt buộc ở checkout. Chuyển trạng thái: giỏ hàng rỗng → thêm → xóa một phần → xóa hết.
-- Hộp trắng: tự viết hai hàm mô phỏng calculate_cart_total(items) và validate_checkout_info(first,last,postal); phân tích CFG, V(G), đường cơ sở, đo bao phủ nhánh ≥80%.
-- Kiểm thử đơn vị: Python/pytest; UI: Playwright hoặc Selenium; CI: GitHub Actions khi push/PR; quản lý lỗi: GitHub Issues; thực hiện ít nhất một lần hồi quy.
-- Không dùng JMeter/ZAP/Burp lên hệ thống công cộng. Chỉ dùng tài khoản/dữ liệu luyện tập, không dữ liệu thật.
-4. Tiêu chí đầu vào
-1. Đã xác nhận 5 chức năng và có điều kiện kiểm thử mô tả được cho từng chức năng.
-2. Trang thử nghiệm truy cập được, có ghi nhận trình duyệt, ngày giờ, tài khoản luyện tập.
-3. Ca kiểm thử chuẩn bị thực thi đều có bước, dữ liệu và kết quả mong đợi rõ ràng.
-4. Cả 4 thành viên có quyền dùng tài liệu/kho GitHub và trách nhiệm đã phân công.
-5. Tiêu chí đầu ra dự kiến
-1. Chạy 100% ca nằm trong phạm vi vòng kiểm thử đã thống nhất và ghi trạng thái thực tế.
-2. Ít nhất 95% ca đã chạy ở trạng thái Pass; Fail/Blocked có lý do và issue/biện pháp.
-3. Không còn lỗi nghiêm trọng cao chưa xử lý trên 5 luồng, hoặc đã có chấp thuận rủi ro rõ ràng.
-4. Có 20 unit test, 10 UI test, CI chạy thành công trên bản cuối.
-5. RTM bao phủ 100% các yêu cầu thuộc phạm vi được duyệt, có báo cáo kết thúc.
-Các ngưỡng chất lượng là đề xuất của nhóm trong bản nháp, chưa phải quy định cố định của giảng viên.
+Dự án kiểm thử các chức năng chính của Swag Labs nhằm đánh giá tính đúng đắn của quy trình đăng nhập, quản lý sản phẩm, giỏ hàng và thanh toán mô phỏng.
 
-6. Phân tích rủi ro (K × A, đánh giá giả định)
-Mã	Loại	Rủi ro	K	A	Điểm	Giảm thiểu
-DA01	Dự án	Kỹ năng viết UI test còn yếu	4	4	16	Làm 2 test mẫu, review chéo
-SP01	Sản phẩm	Tổng tiền checkout hiển thị sai	3	5	15	Kiểm tra tính toán theo yêu cầu đã xác nhận
-SP02	Sản phẩm	Giỏ hàng không đồng bộ sau thêm/xóa	3	4	12	Chuyển trạng thái, hồi quy
-DA02	Dự án	Giao diện thay đổi làm hỏng locator	3	4	12	Locator ổn định, Page Object
-DA03	Dự án	Chậm do phân công thiếu rõ ràng	3	4	12	Issues, kiểm tra hằng buổi
-SP03	Sản phẩm	Điều hướng sai trạng thái đăng nhập	2	5	10	Bảng quyết định theo trạng thái phiên
-SP04	Sản phẩm	Sắp xếp sản phẩm không đúng tùy chọn	3	3	9	So sánh toàn danh sách
-DA04	Dự án	CI lỗi vì môi trường thiếu ổn định	3	3	9	Pin phiên bản, đọc log
+Các chỉ tiêu nhóm đặt ra:
 
+- Ít nhất 5 chức năng thuộc phạm vi kiểm thử.
+- Tối thiểu 80 test case thủ công.
+- Áp dụng EP/BVA cho ít nhất 3 trường dữ liệu; sử dụng thêm Decision Table và State Transition.
+- Phân tích hộp trắng đối với 2 hàm mô phỏng do nhóm xây dựng.
+- Tối thiểu 20 unit test, đo branch coverage và hướng tới mức ≥80%.
+- Tối thiểu 10 kịch bản UI automation.
+- Tự động chạy kiểm thử thông qua GitHub Actions.
+- Lưu kết quả thực tế, RTM, báo cáo lỗi và minh chứng.
 
-Điểm 15–25: cao; 8–14: trung bình; 1–7: thấp. Các điểm đánh giá phải rà soát lại sau khi khảo sát ứng dụng.
-7. Phân công
-Thành viên	Vai trò dự kiến	Việc chính
-Trần Minh Quân – 50.01.104.126	Điều phối	Phiếu đăng ký, test plan, README, tổng hợp
-Nguyễn Huỳnh Ngọc Nhân – 50.01.104.106	Phân tích	Đăng nhập/sắp xếp, đặc tả, EP/BVA, RTM
-Nguyễn Đăng Khôi – 50.01.104.077	Hộp trắng	Giỏ hàng, chuyển trạng thái, unit test
-Kha Thái Bảo – 50.01.104.011	Tự động hóa	Checkout, UI test, GitHub Actions
+Không tạo kết quả Pass, lỗi hoặc minh chứng giả nhằm đạt chỉ tiêu.
 
+## 2. Phạm vi kiểm thử
 
-Mọi thành viên đều tham gia chạy test, quản lý bug, review và có commit riêng.
-8. Lịch trình
-Mốc	Công việc
-Trước Buổi 4	Nộp phiếu đăng ký LMS, kế hoạch nháp GitHub
-Buổi 4–6	Khảo sát, đặc tả, ca kiểm thử vòng 1
-Buổi 7	≥40 ca, RTM sơ bộ, báo cáo tiến độ
-Buổi 7–8	Hộp đen, phân tích 2 hàm hộp trắng
-Buổi 9	Unit test, CI
-Buổi 10	UI automation, hồi quy, báo cáo, slide/video
-7 ngày sau Buổi 10	Nộp đủ hồ sơ theo hướng dẫn
+| Mã | Chức năng | Phụ trách | Manual TC |
+|---|---|---|---:|
+| F01 | Login và Logout | Quân | 18 |
+| F02 | Product Listing & Sorting | Nhân | 16 |
+| F03 | Add to Cart | Khôi | Thuộc 22 TC Cart |
+| F04 | Remove from Cart | Khôi | Thuộc 22 TC Cart |
+| F05 | Checkout | Bảo | 24 |
+| | **Tổng** | | **80** |
 
+**Ngoài phạm vi:** thanh toán ngân hàng thật, quản lý kho, giao nhận, quản trị hệ thống, kiểm thử xâm nhập hoặc kiểm thử tải vào website công cộng.
 
-9. Ước lượng ba điểm sơ bộ
-Dùng E=(a+4m+b)/6, SD=(b-a)/6 (giờ):
-- Yêu cầu & kế hoạch: a=6, m=9, b=15 → E=9,50; SD=1,50.
-- Test case & thực thi thủ công: a=28, m=40, b=58 → E=41,00; SD=5,00.
-- UI/unit automation & CI: a=18, m=30, b=48 → E=31,00; SD=5,00.
-- Tổng E = 81,50 giờ công ước lượng sơ bộ (không cộng SD trực tiếp).
+Việc phân chia Add to Cart và Remove from Cart thành hai chức năng riêng cần được giảng viên xác nhận.
+
+## 3. Phương pháp và công cụ
+
+### 3.1. Kiểm thử hộp đen
+
+Sử dụng Equivalence Partitioning, Boundary Value Analysis, Error Guessing, Use Case Testing, Decision Table và State Transition Testing.
+
+Các trường dữ liệu áp dụng EP/BVA bao gồm những trường có cơ sở yêu cầu và biên kiểm tra được xác nhận, ưu tiên First Name, Last Name và Postal Code trong Checkout.
+
+### 3.2. Kiểm thử hộp trắng
+
+Sử dụng hai hàm Python mô phỏng:
+
+- `calculate_cart_total(items)` – Khôi.
+- `validate_checkout_info(first, last, postal)` – Bảo.
+
+Nhóm xây dựng CFG, tính Cyclomatic Complexity, xác định các đường cơ sở và đo độ bao phủ nhánh bằng pytest-cov.
+
+Các hàm này là mã mô phỏng nghiệp vụ do nhóm tự viết, không phải mã nguồn nội bộ của SauceDemo.
+
+### 3.3. Công cụ
+
+| Công cụ | Vai trò |
+|---|---|
+| Python 3.11 | Ngôn ngữ kiểm thử |
+| pytest | Unit testing |
+| pytest-cov | Coverage |
+| Playwright Python | UI automation |
+| GitHub Actions | CI |
+| GitHub Issues & PR | Quản lý nhiệm vụ, lỗi và review |
+| Google Sheets | TestCase, RTM, BaoCaoLoi, RuiRo, UocLuong, TongKet |
+| Google Drive | Lưu minh chứng và hồ sơ |
+
+## 4. Tiêu chí đầu vào
+
+Một hoạt động kiểm thử được thực hiện khi:
+
+1. Chức năng và tiêu chí mong đợi đã được xác định.
+2. Có môi trường, tài khoản và dữ liệu kiểm thử phù hợp.
+3. Test case có ID, tiền điều kiện, bước thực hiện và kết quả mong đợi.
+4. Thành viên được giao nhiệm vụ và có quyền truy cập hồ sơ cần thiết.
+5. Các phụ thuộc cần thiết cho hoạt động kiểm thử đã sẵn sàng.
+
+## 5. Tiêu chí đầu ra
+
+Nhóm đặt mục tiêu:
+
+1. Hoàn thành và ghi nhận trạng thái thực thi của 80 manual test case.
+2. Hoàn thành tối thiểu 20 unit test và 10 UI automation.
+3. Có kết quả coverage và CI của phiên bản cuối.
+4. RTM liên kết toàn bộ các yêu cầu thuộc phạm vi được chấp thuận với test case phù hợp.
+5. Các lỗi phát hiện được mô tả, có minh chứng và trạng thái xử lý rõ ràng.
+6. Hoàn thành báo cáo, slide, video demo và phụ lục theo yêu cầu môn học.
+
+Ngưỡng Pass ≥95% là mục tiêu chất lượng nội bộ, không được dùng để thay đổi kết quả kiểm thử thực tế. Các lỗi chưa xử lý phải được công khai trong báo cáo.
+
+## 6. Quản lý rủi ro
+
+Nhóm sử dụng ma trận Khả năng (K) × Ảnh hưởng (A), với K và A có thang đo 1–5.
+
+| Điểm | Mức độ |
+|---|---|
+| 1–5 | Thấp |
+| 6–14 | Trung bình |
+| 15–25 | Cao |
+
+Các nhóm rủi ro cần theo dõi:
+
+- Chậm tiến độ thiết kế và thực thi kiểm thử.
+- Khó khăn khi xây dựng kịch bản Playwright.
+- Xung đột mã nguồn hoặc lỗi tích hợp Git.
+- Website thử nghiệm không ổn định.
+- Locator giao diện thay đổi.
+- Thiếu minh chứng hoặc thông tin tái hiện lỗi.
+- Không đáp ứng được các chỉ tiêu automation và unit test.
+- Phân loại sai các hành vi lỗi có chủ đích của tài khoản thử nghiệm.
+
+Điểm K/A và biện pháp xử lý được quản lý tại sheet `RuiRo`; cần được nhóm rà soát thay vì xem là các đánh giá khách quan đã được xác nhận.
+
+## 7. Phân công nhiệm vụ
+
+| Thành viên | Vai trò và trách nhiệm |
+|---|---|
+| Trần Minh Quân – TV1 | Login, 18 manual TC, 2 UI test, Test Plan, Risk, Estimation, README, CI và tích hợp |
+| Nguyễn Huỳnh Ngọc Nhân – TV2 | Requirements, RTM, Product, 16 manual TC và 2 UI test |
+| Nguyễn Đăng Khôi – TV3 | Cart, 22 manual TC, State Transition, 3 UI test, hàm mô phỏng và ít nhất 10 unit test |
+| Kha Thái Bảo – TV4 | Checkout, 24 manual TC, Decision Table, 3 UI test, hàm mô phỏng, ít nhất 10 unit test và quản lý báo cáo lỗi |
+
+Các thành viên sử dụng nhánh Git riêng, cập nhật Issues và đưa thay đổi vào `main` thông qua Pull Request được review.
+
+## 8. Kế hoạch tiến độ
+
+| Ngày | Hoạt động |
+|---|---|
+| 17/12 | Hoàn thiện Login; triển khai Test Plan và đặc tả các chức năng còn lại |
+| 18/12 | Hoàn thiện thiết kế 80 manual TC và RTM theo kế hoạch |
+| 19–20/12 | Thực thi, lưu minh chứng, viết unit/UI tests và CI |
+| 21/12 | Tổng hợp báo cáo và slide |
+| 22/12 | Video demo, kiểm tra phụ lục và đóng gói |
+| 23/12 | Kiểm tra cuối và nộp trước 23:59 |
+
+Các mốc nội bộ được theo dõi qua GitHub Issues; các công việc trễ hạn phải được báo cáo rõ ràng.
+
+## 9. Ước lượng và theo dõi kết quả
+
+Nhóm sử dụng phương pháp ước lượng ba điểm:
+
+\[
+E = \frac{a+4m+b}{6}, \qquad SD = \frac{b-a}{6}
+\]
+
+Trong đó:
+
+- `a`: thời gian lạc quan.
+- `m`: thời gian có khả năng nhất.
+- `b`: thời gian bi quan.
+- `E`: thời gian kỳ vọng.
+- `SD`: độ lệch chuẩn ước lượng.
+
+Mọi ước lượng được cập nhật tại sheet `UocLuong`, sau đó đối chiếu với thời gian thực tế khi hoàn thành.
+
+### Tiến độ đã ghi nhận tại ngày 17/12/2026
+
+**Đã thực hiện:**
+
+- Thiết lập repository, Issues và quy ước làm việc chung.
+- Thiết lập Python, pytest, Playwright và tài liệu cấu hình môi trường.
+- Hoàn thành 18 test case thủ công F01 – Login; 18/18 Pass theo nhật ký kiểm thử của nhóm.
+- Liên kết 10 yêu cầu F01 với 18 test case trên RTM.
+- Chạy thành công 2 UI automation Login ở môi trường phát triển.
+
+**Đang thực hiện hoặc chờ xác nhận:**
+
+- PR tích hợp các UI test Login.
+- Thiết kế và thực thi các phần F02–F05 của thành viên khác.
+- Hoàn thiện đánh giá rủi ro và bảng ước lượng.
+- Triển khai GitHub Actions và kiểm tra tích hợp.
+
+**Dự kiến:**
+
+- Hoàn thành 80 manual TC, 20 unit test và 10 UI test theo kế hoạch.
+- Kiểm tra hồi quy và tổng hợp kết quả.
+- Hoàn thiện báo cáo, slide, video và hồ sơ nộp.
+
+Các con số kết quả sẽ được cập nhật theo Google Sheets và kết quả thực thi thực tế, không sử dụng mục tiêu dự kiến như kết quả đã đạt.
