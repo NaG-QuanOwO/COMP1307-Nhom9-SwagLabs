@@ -35,11 +35,5 @@ jobs:
       - name: Install Playwright Chromium
         run: python -m playwright install --with-deps chromium
 
-      - name: Run automated tests
-        shell: bash
-        run: |
-          if find tests -type f \( -name 'test_*.py' -o -name '*_test.py' \) | grep -q .; then
-            python -m pytest tests -v --browser chromium
-          else
-            echo "::notice::No test files found. Waiting for test PRs to merge."
-          fi
+            - name: Run automated tests
+        run: python -m pytest tests -v --browser chromium
