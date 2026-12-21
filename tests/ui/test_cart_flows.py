@@ -40,8 +40,12 @@ def test_tc_cart_003_add_two_different_items(page: Page):
 
     page.locator('[data-test="shopping-cart-link"]').click()
     expect(page).to_have_url(f"{BASE_URL}/cart.html")
-    items = page.locator(".inventory_item_name").all_inner_texts()
-    assert items == ["Sauce Labs Backpack", "Sauce Labs Bike Light"]
+
+    cart_items = page.locator(".cart_item")
+    expect(cart_items).to_have_count(2)
+    expect(cart_items.locator('[data-test="inventory-item-name"]')).to_have_text(
+        ["Sauce Labs Backpack", "Sauce Labs Bike Light"]
+    )
     page.screenshot(path=str(SHOT_DIR / "TC-CART-003.png"), full_page=True)
 
 
@@ -53,8 +57,13 @@ def test_tc_cart_015_remove_one_item_from_cart(page: Page):
     page.locator('[data-test="add-to-cart-sauce-labs-bike-light"]').click()
     page.locator('[data-test="shopping-cart-link"]').click()
 
+    expect(page.locator(".cart_item")).to_have_count(2)
     page.locator('[data-test="remove-sauce-labs-backpack"]').click()
     expect(page.locator('[data-test="shopping-cart-badge"]')).to_have_text("1")
-    items = page.locator(".inventory_item_name").all_inner_texts()
-    assert items == ["Sauce Labs Bike Light"]
+
+    cart_items = page.locator(".cart_item")
+    expect(cart_items).to_have_count(1)
+    expect(cart_items.locator('[data-test="inventory-item-name"]')).to_have_text(
+        ["Sauce Labs Bike Light"]
+    )
     page.screenshot(path=str(SHOT_DIR / "TC-CART-015.png"), full_page=True)
