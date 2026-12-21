@@ -1,4 +1,3 @@
-
 name: SwagLabs CI
 
 on:
@@ -35,7 +34,7 @@ jobs:
       - name: Install Playwright Chromium
         run: python -m playwright install --with-deps chromium
 
-            - name: Run automated tests
+      - name: Run automated tests
         run: |
           python -m pytest tests -v --browser chromium \
             --junitxml=artifacts/junit.xml \
