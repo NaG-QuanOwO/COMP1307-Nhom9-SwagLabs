@@ -35,5 +35,18 @@ jobs:
       - name: Install Playwright Chromium
         run: python -m playwright install --with-deps chromium
 
-      - name: Run automated tests
-        run: python -m pytest tests -v --browser chromium
+            - name: Run automated tests
+        run: |
+          python -m pytest tests -v --browser chromium \
+            --junitxml=artifacts/junit.xml \
+            --cov=src --cov-branch \
+            --cov-report=term-missing \
+            --cov-report=html:artifacts/coverage
+
+      - name: Upload test reports
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: swaglabs-test-reports
+          path: artifacts/
+          retention-days: 30
