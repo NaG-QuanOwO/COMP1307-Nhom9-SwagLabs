@@ -45,4 +45,11 @@ def test_postal_code_too_long():
 
 def test_invalid_input_type():
     assert validate_checkout_info(None, "Kha", "70000") == (False, "Error: Invalid input type")
-    
+
+
+def test_postal_code_min_boundary_4():
+    assert validate_checkout_info("Bao", "Kha", "1234") == (True, "Valid")
+
+
+def test_postal_code_max_boundary_10():
+    assert validate_checkout_info("Bao", "Kha", "1234567890") == (True, "Valid")

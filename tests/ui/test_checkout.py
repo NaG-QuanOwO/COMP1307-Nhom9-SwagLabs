@@ -31,6 +31,11 @@ def test_checkout_complete_order(page: Page):
     expect(page.locator('[data-test="complete-header"]')).to_have_text(
         "Thank you for your order!"
     )
+    expect(page.locator('[data-test="shopping-cart-badge"]')).to_have_count(0)
+
+    page.locator('[data-test="back-to-products"]').click()
+    expect(page).to_have_url("https://www.saucedemo.com/inventory.html")
+    expect(page.locator(".title")).to_have_text("Products")
 
     """TC-CHECKOUT-007"""
 @pytest.mark.ui
