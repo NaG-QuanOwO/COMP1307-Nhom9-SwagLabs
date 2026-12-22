@@ -81,3 +81,29 @@ Xem docs/QUY_UOC_CHUNG.md để biết quy định chi tiết.
 - Buổi 8-9: Hộp trắng, Unit Test, CI
 - Buổi 10: Tự động hóa, hồi quy, báo cáo
 
+## Kết quả kiểm thử
+
+| Hạng mục | Tổng số | Pass | Fail |
+|---|---:|---:|---:|
+| Manual Testing | 80 | 76 | 4 |
+| Unit Testing | 22 | 22 | 0 |
+| UI Automation | 10 | 10 | 0 |
+| Automated Testing | 32 | 32 | 0 |
+
+- Statement Coverage: 100%.
+- Branch Coverage: 100%.
+- Độ bao phủ yêu cầu: 100% (40/40).
+- GitHub Actions: Success.
+- Coverage chỉ áp dụng cho các hàm Python mô phỏng 
+  nghiệp vụ do nhóm xây dựng.
+
+## Hồ sơ kiểm thử
+
+- Google Sheets:
+  https://docs.google.com/spreadsheets/d/19yZAZfUWGl-WhZEDjlw8Iii1Fx4z9NFeYxEbsA5yqjw/edit
+
+- GitHub Actions:
+  https://github.com/NaG-QuanOwO/COMP1307-Nhom9-SwagLabs/actions
+
+- Kết quả CI sau kiểm thử hồi quy:
+  https://github.com/NaG-QuanOwO/COMP1307-Nhom9-SwagLabs/actions/runs/50854314550
